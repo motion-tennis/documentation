@@ -21,7 +21,7 @@ Reject zero/oversized frame lengths before allocation and reject a body on the w
 | Controller input | Pi | UDP 41000 | `controller_input`; reply to the controller's negotiated endpoint |
 | Match-state service | Windows | TCP 41010 | Required `ball_state_request`, `state_update`; responses to physics |
 | Pose input | Pi | UDP 41020 | `skeleton_frame`, `frame_status` |
-| Trace collector | Windows | UDP 41030 | Separate trace batches, not gameplay messages; collector remains planned |
+| Trace collector | Windows | UDP 41030 | Separate `motion.trace.v1.TraceBatch` datagrams ([schema](../spec/trace.proto), proposed in [ADR 0013](adr/0013-live-trace-wire-encoding.md)), not gameplay messages; collector remains planned |
 | Physics control | Pi | TCP 41040 | Controller registration, association, calibration, run commands |
 | Game control | Windows | TCP 41041 | Writer setup, commit lookup, reset and renderer subscription |
 | Tracking control | Windows | TCP 41042 | Capture/model configuration, calibration, pairing diagnostics |
