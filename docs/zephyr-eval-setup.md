@@ -140,6 +140,7 @@ usbipd attach --wsl --busid <BUSID> --auto-attach
 - `--force` is required only when USBPcap (for example from Wireshark) is installed. Check that `usbipd list` shows `Shared (forced)`, then unplug and replug the board. A Windows restart was additionally needed on this machine.
 - While attached to WSL the board is not available to Windows (no COM port). Release it with `usbipd unbind --busid <BUSID>`.
 - Keep the `--auto-attach` window open: the chip re-enumerates during flashing and would otherwise stay detached.
+- `usbipd attach --wsl` connects from WSL to the usbipd service on TCP port 3240 of the Windows host. If WSL cannot reach that port although Windows Defender Firewall and the Hyper-V firewall allow it, reinstall usbipd-win (`winget uninstall dorssel.usbipd-win`, then `winget install --exact dorssel.usbipd-win`) and check with `usbipd list` that the board is still `Shared (forced)`; bind it again otherwise. This resolved the problem on this machine with WSL kept in the default NAT networking mode; mirrored networking was not used.
 
 > **Manual step:** `usbipd attach` is never run automatically, neither by west, VS Code tasks nor zephyr-utilities. After every Windows restart, WSL restart (`wsl --terminate`, `wsl --shutdown`) or change of USB port, start it yourself in an administrator PowerShell and keep that window open. `bind --force` is persistent per port and only repeated for a new BUSID. Check with `usbipd list` (state `Attached`) and `ls /dev/ttyACM*` in Ubuntu before flashing.
 
@@ -324,6 +325,7 @@ The firmware samples with a timer instead of the MPU-6050 data-ready interrupt, 
 | --- | --- |
 | `wsl --install -d Ubuntu-24.04` fails with `WSL_E_DISTRO_NOT_FOUND` | Use a name from `wsl --list --online`, here `Ubuntu` |
 | `usbipd attach` reports `Failed to attach device` | USBPcap filter present: `usbipd bind --force`, replug, restart Windows if needed |
+| `usbipd attach --wsl` fails because WSL cannot connect to port 3240 on the host; the Windows Defender and Hyper-V firewalls are not the cause | Reinstall usbipd-win and re-check the binding (Part 2.6). WSL stays in NAT mode |
 | Attach succeeds, then repeated `Failed to attach` and `not available on host` | The first module re-enumerated every few seconds. Replacing the module resolved it; the cause (firmware boot loop or hardware fault) was not determined. Try download mode before replacing |
 | CMake: `esptool>=5.0.2 not found in PATH` | Run `west packages pip --install` in the active venv |
 | VS Code: *the description can't be converted into a problem matcher* for `{"base": "$gcc", ...}` | `$gcc` is contributed by the C/C++ extension and cannot be used as `base`; use `"problemMatcher": "$gcc"` |
