@@ -1,5 +1,7 @@
 # Unity game client and Windows state service
 
+**Current design revision:** the user selected [Unity ball/contact authority and Pi-produced racket/serve input](unity-authority-contract.md) on 2026-12-01. Unity also decides whether a detected serve motion fits its game context. This supersedes the presentation-only Unity and Pi-owned ball clauses below for the successor. The remaining page describes the historical v0.3 store/client separation and must not be read as a completed successor runtime or wire contract. See [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md).
+
 [Documentation home](../README.md) · [Gameplay](gameplay.md) · [Player assignment](player-assignment.md) · [Protocol](protocol.md) · [Physics](physics.md)
 
 **Agreed design:** a doubles 2v2 game inspired by Wii Tennis, with automatic avatar movement, stationary human participants, gesture-driven toss/overhead serve, normal tennis scoring and two team-relative views. The host is the Windows laptop with RTX 5080. See the canonical [gameplay rules](gameplay.md), [assignment contract](player-assignment.md) and [ADR 0010](adr/0010-doubles-auto-movement-gameplay.md).

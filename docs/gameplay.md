@@ -1,5 +1,7 @@
 # Doubles gameplay, automatic movement and serving
 
+**Current authority/serve revision:** [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md) assigns ball/contact authority to Unity and requires Pi-produced racket pose plus recognized serve motion. Unity uses its current game context to accept or disregard that motion. Pi-specific ownership and the detailed lift/toss state machine below describe v0.3; their successor reconciliation is open in the [new contract](unity-authority-contract.md). Ordinary doubles rules and explicit human/player identities are retained.
+
 [Documentation home](../README.md) · [Player assignment](player-assignment.md) · [Physics](physics.md) · [Game service and rendering](game-engine.md) · [Controller](controller.md) · [ADR 0010](adr/0010-doubles-auto-movement-gameplay.md)
 
 Decision date: 2026-10-25. **Agreed design:** four humans play doubles, two against two, with automatic avatar locomotion, physical racket gestures, an overhead lift-and-swing serve, normal tennis scoring/net/out rules, explicit team assignment at startup and two elevated views from behind the teams. Humans do not chase the virtual ball. **Proposed:** the match format, screen arrangement and detailed state machines below. **Open:** gesture thresholds, movement tuning and hit assistance. **Implemented:** documentation only; no gameplay runtime, scoring, movement, serve detector or split-screen renderer exists.

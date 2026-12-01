@@ -1,5 +1,7 @@
 # Requirements and acceptance contract
 
+**Revision scope:** [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md), selected on 2026-12-01, revises F-04, F-05, F-08/F-09 for ball state and F-17. Their current successor definitions and test mapping are in the [requirement changes](unity-authority-contract.md#requirement-changes). The tables below preserve the accepted v0.3 interpretation and its test evidence; Pi ball authority and presentation-only Unity must not be used as current successor requirements. Broader match-state migration remains explicitly open.
+
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Timing](timing.md) · [Testing](testing.md)
 
 **Agreed direction:** four wireless battery controllers, Pi 3 Model B, Windows RTX 5080 laptop, webcam-first 2.5D then true 3D. **Proposed reference:** specific stacks, algorithms, rates, thresholds, batch and transport details below. **Implemented:** documentation and offline tooling only. Performance targets become acceptance claims only after measured evidence.

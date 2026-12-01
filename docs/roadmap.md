@@ -1,5 +1,7 @@
 # Implementation work packages and remaining decisions
 
+**Current responsibility revision:** [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md) moves ball/contact authority to Unity and makes the Pi the producer of racket pose plus recognized serve motion. The Pi-physics/v0.3 work packages below need migration rather than direct implementation as the successor. See the [new contract and handoff](unity-authority-contract.md); stages remain governed by the unchanged central ledger.
+
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [ADRs](adr/README.md)
 
 The reference is concrete enough to divide work without inventing running software. Hardware availability and webcam/2.5D/wireless direction are confirmed; component implementations and measured timing remain absent. [ADR 0008](adr/0008-mpu6050-zephyr-prototype.md) fixes MPU-6050 over I²C with Zephyr for the first prototype. Unity/C# is selected for the game client and UI in [ADR 0012](adr/0012-unity-game-engine.md), replacing SDL3. Exact board/breakout, dependency versions and measured marker feasibility remain open. Dates and staffing are not invented.
@@ -47,6 +49,7 @@ These are eventual capabilities across multiple stages, not a task to implement 
 | O-18 | Doubles tuning and match format | 2v2, automatic movement, overhead gesture serve, normal score and two team views are agreed; tune coverage/speed, local motion scale, shot transfer/assistance and serve windows. Best-of-three sets and horizontal A/B split are proposed defaults |
 | O-19 | Full-match runtime conformance | The project user accepted v0.3, [ADR 0011](adr/0011-full-match-contract-and-state-stream.md), generated codec fixtures and [S0 reviews](s0-baseline.md) on 2026-10-26; S1/S2 target/runtime conformance remains outstanding. |
 | O-20 | Verified Unity setup and presentation integration | Unity/C# is agreed; pin the editor version, Windows build support, render pipeline, scripting backend and C# Protobuf dependencies after verification. Test the coordinate adapter, two-view consistency and state-service isolation under inference/render load; selection is not runtime evidence. |
+| O-21 | Unity-authority successor contract and migration | Responsibilities selected in ADR 0013. Review Pi racket/serve fields, geometry/coordinates, gesture identity/rearming, contact-to-input attribution, Unity scheduling, transport/size/queue bounds, session/status handling and broader avatar/score/commit ownership. Produce both-end fixtures; v0.3 evidence does not establish successor compatibility. |
 
 ## Recording changes
 

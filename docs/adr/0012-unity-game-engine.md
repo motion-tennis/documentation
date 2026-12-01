@@ -1,5 +1,7 @@
 # ADR 0012: Unity for the Windows game client
 
+**Partial supersession, 2026-12-01:** [ADR 0013](0013-unity-ball-authority-and-pi-racket-input.md) replaces this record's Pi ball/contact authority and presentation-only Unity boundary for the successor design. Unity/C# selection remains. The decisions and v0.3 history below are retained for reproduction; use the [successor contract](../unity-authority-contract.md) for the new Pi racket/serve and Unity contact path.
+
 [Decision index](README.md) · [Game integration](../game-engine.md) · [Master plan](../master-plan.md)
 
 **Status:** Unity selected by explicit user request on 2026-10-29; C# for the committed-state service also confirmed by the user on 2026-11-03. Implementation and validation are pending. Supersedes the SDL3 renderer and native C++20 state-service proposals in [ADR 0005](0005-webcam-wireless-pi3-masterplan.md). The separate service process and Pi calculation authority remain unchanged.
