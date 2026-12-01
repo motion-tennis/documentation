@@ -1,5 +1,7 @@
 # Architecture and deployment
 
+**Version scope:** the diagrams and transaction below describe the historical v0.3 Pi-authority baseline. The user-selected successor in [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md) moves ball/contact authority to Unity and supplies racket pose plus recognized serve motion from Pi. Use the [successor data path](unity-authority-contract.md#ownership-and-data-path) for new design work; do not combine its roles with the old mandatory query/commit path below. Successor wire/runtime migration remains pending.
+
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Protocol](protocol.md) · [Consistency](physics.md)
 
 **Confirmed direction:** four wireless battery controllers, available Pi 3 Model B, Windows RTX 5080 laptop, webcam-first 2.5D play, and a Unity/C# game client with a separate committed-state service ([ADR 0012](adr/0012-unity-game-engine.md)). **Proposed:** the detailed reference stack, batching, UDP/Protobuf and state-commit protocol. **Implemented:** documentation, offline debug tooling and host contract-validation tools only.

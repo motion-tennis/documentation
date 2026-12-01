@@ -1,5 +1,7 @@
 # Pi 3 sensor fusion, doubles physics and state consistency
 
+**Version scope:** Pi ball simulation and contact decisions below belong to the historical v0.3 baseline. Under the user-selected [successor contract](unity-authority-contract.md), Pi instead supplies racket pose and recognized serve motion, while Unity owns ball motion/contact and interprets serve context. See [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md); full match-state/score/avatar migration and new wire/timing validation remain pending.
+
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Protocol](protocol.md) · [Profile](../spec/reference-profile.json)
 
 **User-confirmed hardware:** Raspberry Pi 3 Model B. **Proposed implementation:** C++20/CMake, 64-bit Raspberry Pi OS Lite, bounded native data structures and nonblocking sockets. No runtime implementation or performance test exists. Do not run camera inference or rendering on this Pi.

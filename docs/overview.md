@@ -1,5 +1,7 @@
 # Overview and terminology
 
+**Current design revision:** use [Unity ball authority and Pi racket/serve input](unity-authority-contract.md) for the responsibilities changed by [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md) on 2026-12-01. Pi-only ball/contact calculations and presentation-only Unity below describe v0.3, not the successor. Implementation, broader match migration and successor byte/timing proof remain pending.
+
 [Documentation home](../README.md) · [Master plan](master-plan.md)
 
 ## Scope and current direction

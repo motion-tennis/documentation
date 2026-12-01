@@ -1,5 +1,7 @@
 # Motion Tennis master plan
 
+**Current design revision, 2026-12-01:** [ADR 0013](adr/0013-unity-ball-authority-and-pi-racket-input.md) replaces Pi ball/contact authority with Unity authority and requires the Pi to supply racket pose together with recognized serve motion. The [successor contract](unity-authority-contract.md) takes precedence for those responsibilities. The Pi-authority implementation plan below is the historical v0.3 baseline; successor codec, timing and broader match migration are not yet accepted or implemented.
+
 [Documentation home](../README.md) · [Reference profile](../spec/reference-profile.json) · [Shared stages](project-stages.md) · [Current stage](project-status.md)
 
 Current proposed profile: `webcam-pi3-doubles-v3`, 2026-10-26. [ADR 0011](adr/0011-full-match-contract-and-state-stream.md) adds the full-match contract and dedicated bounded state stream. [ADR 0008](adr/0008-mpu6050-zephyr-prototype.md) records the user-selected MPU-6050/Zephyr first prototype, revising the hardware/runtime metadata of the original 2026-10-24 profile. The [independent IMU markers](imu-trigger-markers.md) and [IMU assessment](imu-selection.md) define its integration gates. Other runtime choices and numerical limits below are **Proposed reference design**, unless explicitly user-confirmed. The stage ledger records the tested component slices, controller bench evidence and remaining measurements. [Repository evidence](project-status.md#repository-evidence-at-this-review)
