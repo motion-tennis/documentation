@@ -1,5 +1,9 @@
 # Motion Tennis documentation instructions
 
+## Successor authority decision, 2026-12-01
+
+The explicit user decision in [ADR 0014](docs/adr/0014-unity-ball-authority-and-pi-racket-input.md) supersedes the Pi ball-authority and presentation-only Unity instructions below for the successor design: Pi supplies racket pose and recognized serve motion together; Unity owns ball motion, contact decisions and context-dependent use of serve observations. Follow the [successor contract](docs/unity-authority-contract.md). The older query/commit instructions below still describe the reproducible v0.3 baseline. Do not silently rewrite accepted schema/profile bytes or mix the two models. This is a documentation/interface migration decision, not release of a runtime stage or a complete successor wire contract.
+
 ## Scope and mandatory language policy
 
 These instructions apply to this repository and all its subdirectories. This repository records shared Motion Tennis documentation policy; this file does not automatically apply to sibling repositories, whose applicable instructions must also be read when editing them.

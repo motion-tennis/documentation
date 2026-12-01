@@ -1,5 +1,7 @@
 # Motion Tennis documentation
 
+**Current design revision, 2026-12-01:** [Unity ball authority and Pi racket input](docs/unity-authority-contract.md), selected in [ADR 0014](docs/adr/0014-unity-ball-authority-and-pi-racket-input.md), supersedes the Pi ball/contact authority and serve interpretation described by the v0.3 material below. Pi supplies both racket position and detected serve motion; Unity calculates the ball/contact result and decides whether to use the serve observation. The accepted v0.3 schema, fixtures and existing store remain historical implementation/evidence inputs, not an implementation of the successor. S1 remains active; successor wire/size and broader match migration reviews are pending.
+
 Motion Tennis is a multiplayer tennis demonstrator for up to four players. The main objective is to make distributed processing, latency, synchronization, data freshness, and measurable timing behavior visible. Sophisticated graphics are secondary.
 
 Tracking, physics, game state and debug have tested offline implementations. The controller has a Zephyr bench application that drove one board's LED. The next controller step is local 200 Hz IMU acquisition with safe outputs. This repository holds the shared host-codec and match-contract checks. [Current evidence and open work](docs/project-status.md#remaining-s1-work-at-this-review)
@@ -28,7 +30,7 @@ The reference uses the available Raspberry Pi 3 Model B, a Windows laptop with a
 For work by people and AI agents, first read the [repository orientation](docs/orientation.md) and [local workflow](docs/workflow.md), then check the [current project stage](docs/project-status.md). The [shared stages](docs/project-stages.md) bound implementation scope across all six repositories; the [task/handoff template](docs/contribution-workflow.md) keeps individual contributions reviewable. Detailed specifications describe the eventual system, not a request to implement it all at once.
 
 1. Start with the [master plan](docs/master-plan.md), [machine-readable reference profile](spec/reference-profile.json), [overview](docs/overview.md) and [requirements](docs/requirements.md). [MPU-6050 over I²C with Zephyr is selected for the first prototype](docs/adr/0008-mpu6050-zephyr-prototype.md). The [additional IMU marker design](docs/imu-trigger-markers.md) preserves the continuous stream; the [IMU assessment](docs/imu-selection.md) records threshold timing and driver-integration gates.
-2. Follow the [architecture and complete transaction](docs/architecture.md), including the mandatory physics-to-game ball-state request and response.
+2. Read the [current authority and input contract](docs/unity-authority-contract.md), then the [historical v0.3 architecture and complete transaction](docs/architecture.md). The old mandatory physics-to-game query belongs to v0.3, not the successor Unity-owned contact path.
    The agreed game is [2v2 doubles with automatic movement and gesture serving](docs/gameplay.md); [player assignment](docs/player-assignment.md) defines team slots and the existing controller/person confirmation workflow.
 3. Use [development setup](docs/development.md) to obtain the repositories and distinguish today's documentation checks from the proposed integrated startup.
 4. Before implementing interfaces, review the [protocol](docs/protocol.md), [ball-state consistency](docs/physics.md), [timing and measurement](docs/timing.md), and agreed [Pi-reference synchronization with drift correction](docs/coordinates-and-time.md#pi-reference-clock-mapping). The debug tool must show time uncertainty and mapping validity.
@@ -62,6 +64,7 @@ Tracking, state service, visualization and debug collection share the laptop as 
 | Assignment requirements report | [M2 requirements, checklist reconciliation and Gate 1 chronology review (PDF)](docs/DRS_M2_MotionTennis.pdf) |
 | Assignment design report | [M3 system design, transaction budgets, fault hypothesis, integration tests and Gate 2 review](docs/m3-system-design-integration-tests.md) |
 | Shared contracts | [Protocol](docs/protocol.md), [Protobuf schema](spec/motion.proto), [reference profile](spec/reference-profile.json), [coordinate systems, calibration, and clocks](docs/coordinates-and-time.md) |
+| Successor authority/input design | [Unity ball authority, Pi racket/serve input, requirement deltas and planned integration tests](docs/unity-authority-contract.md); [ADR 0014](docs/adr/0014-unity-ball-authority-and-pi-racket-input.md) |
 | Measurements | [Timing requirements and methodology](docs/timing.md), [independent IMU trigger markers](docs/imu-trigger-markers.md) |
 | Prototype IMU | [Selected MPU-6050/Zephyr prototype, threshold interrupts and 200 Hz validation](docs/imu-selection.md) |
 | Game and players | [Doubles rules, automatic movement, serving and team views](docs/gameplay.md), [controller/person/team assignment](docs/player-assignment.md) |

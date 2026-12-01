@@ -1,5 +1,7 @@
 # Documentation repository orientation
 
+**Read the current authority revision first:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) and the [successor contract](unity-authority-contract.md) supersede the Pi ball/contact and serve-interpretation responsibilities below. Pi supplies racket pose and recognized serve motion together; Unity owns ball/contact and contextual serve use. The v0.3 schema/store remain historical artifacts, not successor implementation evidence.
+
 [Documentation home](../README.md) · [Local workflow](workflow.md) · [Current project stage](project-status.md)
 
 ## Responsibility and boundaries

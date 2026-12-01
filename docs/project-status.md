@@ -4,6 +4,8 @@
 
 **Active stage: S1 — Isolated component slices.**
 
+**Design revision, 2026-12-01:** the user selected [Unity ball/contact authority with Pi-produced racket pose and recognized serve motion](adr/0014-unity-ball-authority-and-pi-racket-input.md). The [successor contract](unity-authority-contract.md) records requirement deltas and planned tests. Existing S0 acceptance and S1 v0.3 source/evidence remain historical; no successor schema, runtime compatibility, broader match migration or new stage acceptance is established.
+
 **Last evidence review: 2026-11-25.** The project user accepted the [S0 baseline](s0-baseline.md) on 2026-10-26, including the dedicated Pi/PC TCP state channel in ADR 0011. S1 has four of seven items complete. Local controller acquisition and safe outputs, shared trace evidence and human acceptance remain open. [Active gate checklist](#active-gate-checklist)
 
 This is the sole mutable stage ledger. Component guides link here rather than maintaining separate active-stage flags. Record the exact documentation revision read in each task. A pinned status snapshot supplied with an authorized task is acceptable for an isolated/offline checkout; a stale link or memory is not evidence of a later stage release.
@@ -147,6 +149,14 @@ The accepted schema/profile bytes and source hashes are unchanged. Their origina
 Future decisions append a dated record with the responsible human, exact revisions/hashes, gate results, limitations and next released stage. Preserve this acceptance and its evidence when recording later stages.
 
 Repository task completion and stage acceptance are separate records. A later-stage task exception belongs in its task/handoff, with the human authorization and bounded scope; it does not silently change this ledger. When evidence changes, update the affected current rows and retain historical decision records.
+
+## Design decision record: Unity ball authority, 2026-12-01
+
+- **Responsible human and authorization:** the project user explicitly moved ball-position and ball-racket hit decisions to Unity, required detected serve motion alongside racket position and confirmed that the Pi produces both input parts. This records that decision without claiming team review of a completed successor wire contract.
+- **Task baseline:** documentation `c9361531ab220ba8595347ae9574d2e7a89decf5`, game repository `af232d580bbef197a7edf1a85c677c94b2212a04`; active S1 remains incomplete.
+- **Result:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) and [successor interface/migration design](unity-authority-contract.md). Proposed message details and tests are review inputs, not implemented services or executed tests.
+- **Compatibility:** retain the byte-pinned v0.3 schema/profile, fixtures and existing store. The old Pi-authority flow is not a compatible implementation of the successor. A new version and both-end codec/size/semantics review are required before integration.
+- **Scope/gates:** documentation-only change in the two available repositories. Preserve existing uncommitted tests/capacity notes. No runtime stage exception, shared-stage advancement, Gate 2 approval or M3 acceptance is recorded. Automatic-avatar, score and complete-match ownership migration remain open.
 
 ## Updating the README dashboard
 

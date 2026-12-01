@@ -1,5 +1,7 @@
 # Timing requirements and measurement methodology
 
+**Version scope:** the fine query/commit allocations below describe v0.3. The [Unity-authority successor](unity-authority-contract.md#transport-bytes-and-timing-migration) adds Unity simulation scheduling and a returned contact result to the Pi/controller path. Re-measure and review budgets for that path; the historical 30/40/50 ms objectives and render-independent service argument are not successor feasibility evidence. Source-local `t0`, `tr`, `t1` and qualified clock mapping remain applicable.
+
 [Documentation home](../README.md) · [Network profile](networking.md) · [Controller](controller.md) · [Clock domains](coordinates-and-time.md) · [Test matrix](testing.md)
 
 **Agreed design:** measure the complete application transaction, preserve sensor and transaction identity, and account for unsuccessful observations. **Proposed reference targets:** the rates, latency targets, cutoffs and stage allocations on this page. **Implemented:** no timing hooks, running gameplay services or hardware measurements exist. The available hardware does not establish any of these performance figures.

@@ -1,5 +1,7 @@
 # Testing and acceptance
 
+**Version scope:** the query/commit and Pi-physics tests below target the historical v0.3 design. [Successor integration cases](unity-authority-contract.md#planned-integration-acceptance) cover Pi racket/serve production, Unity-only ball contact, contextual serve acceptance, duplicates, faults and Unity scheduling. Existing v0.3 passes do not establish this new path. See [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md).
+
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Development setup](development.md) · [Timing](timing.md) · [Protocol](protocol.md)
 
 ## Status and evidence
