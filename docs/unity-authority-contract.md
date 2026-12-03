@@ -1,6 +1,6 @@
 # Unity ball authority and Pi racket-input contract
 
-[Documentation home](../README.md) · [Decision ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) · [Historical v0.3 protocol](protocol.md) · [Project status](project-status.md)
+[Documentation home](../README.md) · [Decision ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) · [Proposed follow-up ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md) · [M4 Game Engine node](m4-game-engine-node.md) · [Historical v0.3 protocol](protocol.md) · [Project status](project-status.md)
 
 **Agreed responsibility change, 2026-12-01:** Unity determines ball position and ball-racket hits. The Pi supplies racket position and recognized serve motion together; Unity decides whether the serve observation is useful in the current game context. **Proposed:** the message names/fields and migration details below. **Implemented:** none of this successor path. The historical v0.3 schema, byte sizes and store remain unchanged and do not implement this model.
 
@@ -50,7 +50,7 @@ IDs are retained for traceability with an explicit design revision. Earlier v0.3
 | F-14, F-15 | Diagnostic IRQ markers do not become serve detections or extra transactions. Preserve Pi-reference clock mapping and visible uncertainty. |
 | F-17, revised | Pi recognizes serve motion and includes it with racket input. Unity alone accepts or disregards it using current game context. |
 
-F-16 avatar locomotion, F-18 scoring and complete-match writer/commit migration need coordinated review with the changed ball authority. Their existing Pi-specific implementation plans must not be combined with this design as if integration were resolved. Exact lift/toss/contact recognition stages are also open; this decision does not replace a detected human motion with an automatic UI serve.
+F-16 avatar locomotion, F-18 scoring and complete-match writer/commit migration need coordinated review with the changed ball authority. The game engine sub-team proposes that Unity owns all three ([ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md), 2026-12-02, review pending). Until that review, their existing Pi-specific implementation plans must not be combined with this design as if integration were resolved. Exact lift/toss/contact recognition stages are also open; this decision does not replace a detected human motion with an automatic UI serve.
 
 ## Proposed Pi-to-Unity message: `racket_input`
 
@@ -114,6 +114,15 @@ These are successor test proposals, not executed tests or replacements for recor
 | IT-U07: timing/display | Load/stall Unity and the adapter independently while keeping source traffic. Measure controller-local `tr-t0` and eligible electrical `t1-t0` on hardware; correlate Pi/Unity stage timestamps using valid maps and measure display photons separately. Report losses/timeouts as failures. | F-06, F-10, F-15; N-01, N-04, N-11; TX-U01/02; all participating nodes |
 
 Declare the pose/gesture and collision oracle, stimulus, actual hardware, clocks, thresholds and instrumentation before running each case. Test result names and detailed time budgets remain subject to the successor codec/physics review. No test has passed merely because it appears in this table.
+
+## Follow-up proposals, 2026-12-02
+
+None of the points below is accepted or implemented; they are review inputs.
+
+- **Game engine sub-team answers**, recorded as proposed [ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md): Unity owns avatar movement, scoring, serve acceptance and the match; the grip is the racket reference point; Unity answers every input with exactly one result; a 100 ms Pi status is sufficient; no Unity clock exchange for now; control commands are undecided; one screen, horizontal split with team A above team B.
+- **Physics sub-team `0.4` proposal** on an unmerged physics task branch, to be confirmed or changed at the 2026-12-03 integration test: `racket_input` per sample and `pi_status` every 100 ms on UDP 41050, `input_result` on UDP 41051, one envelope of at most 1,200 bytes per datagram, a 40 ms Pi result timeout and cue cutoff on the Pi clock, a body-local grip frame with z backward and no measured depth. Its enum values refine the proposed dispositions above; this repository does not yet contain that schema.
+- **Unity prototype configuration** reported for the M4 report: tennis simulation step 8,333 µs (about 120 Hz) and Unity's default `Time.fixedDeltaTime` of 20 ms. Nothing was measured; the frame rate is not verified.
+- **M4 Game Engine node report:** a proposed TX-U01 budget (11.333 ms from Pi receipt to Pi feedback send, 23.333 ms routine path) and standalone node tests GE-L01–L08, GE-I01–I05 and GE-T01–T05 that complement IT-U01–IT-U07. See the [node report source](m4-game-engine-node.md).
 
 ## Handoff and remaining decisions
 

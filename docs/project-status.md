@@ -31,7 +31,7 @@ This is the sole mutable stage ledger. Component guides link here rather than ma
 | motion-tennis-controller | A Waveshare ESP32-S3-Zero evaluation includes a Zephyr board definition, build instructions, a test application and a host receiver. One board's LED was exercised. [Evaluation setup](zephyr-eval-setup.md) | Confirm the S1 board, wiring and toolchain, then demonstrate local 200 Hz acquisition, failure and overflow accounting, and default-off outputs. |
 | motion-tennis-camera-tracking | Offline adapter and bounded trace-v1 exporter at `5a72519`, with 64 passing Python tests, generated v0.3 codec evidence and completed technical physics/debug handoff review | Camera contribution, pinned commits, tests and resource evidence are included in the [shared S1 review](s1-review.md). No camera-only S1 work remains in this reviewed slice; live capture, inference and transport retain their later gates. |
 | motion-tennis-physics-engine | The deterministic batch core retains terminal feedback for duplicate transactions. Its shared v0.3 fixture exports the queried keys, a stale-input rejection and the rebuilt two-decision update. | Emit the correlated query, failure, commit and feedback records required by the shared trace review. |
-| motion-tennis-game-engine | The in-memory C# store validates tiebreak counters through the unsigned 56-bit limit. It accepts the shared physics candidate with explicit rejection accounting and rejects incomplete or reordered batches atomically. | Supply correlated game publication and diagnostic records for the shared trace review. |
+| motion-tennis-game-engine | The in-memory C# store validates tiebreak counters through the unsigned 56-bit limit. It accepts the shared physics candidate with explicit rejection accounting and rejects incomplete or reordered batches atomically. A Unity 6 prototype (two-view split screen, mock keyboard input) exists only on a developer machine and is not yet in the repository. | Supply correlated game publication and diagnostic records for the shared trace review. |
 | debug-units | Delivered offline core, marker, clock-map and pipeline/match-provenance profiles at `84c3c2a`; four synthetic fixtures and 72 passing tests; scoped tracking trace handoff technically reviewed | Complete controller/physics/game exporter-profile adoption and their shared S1 evidence; the exercised tracking profile is recorded in the [shared review](s1-review.md). Live collection and hardware remain later work. |
 
 This table records evidence, not person assignments. Claim a task and its file scope through the existing human coordination channel or review system using the [task template](contribution-workflow.md#task-brief). Do not invent contributor names, deadlines or tickets.
@@ -100,6 +100,16 @@ On 2026-11-25 the evaluation's `motion.proto` and `motion.options` matched the s
 
 The host rerun passed all three physics CTest targets, 16 game checks, 64 tracking tests and the tracking consumer checks, 72 debug tests and four synthetic trace fixtures, 32 match-contract tests and 10 evidence-freshness tests. In the shared physics/game fixture the middle input was rejected and the other two decisions committed at state version 2, tick 101. [Shared fixture and reproduction command](s1-physics-game-fixture.md)
 
+## Course M4 Game Engine node report — 2026-12-02
+
+The course M4 asks for one self-contained report per node. It is separate from the internal S0–S7 stages and from the former roadmap label "M4 four-player evaluation". On the user's request the game engine sub-team's report was prepared on 2026-12-02 from M3 R7, Mx R3, ADR 0013/0014, the successor contract, the physics sub-team's `0.4` proposal and the game engine sub-team answers.
+
+- [M4 Game Engine source](m4-game-engine-node.md) and [standalone PDF](DRS_M4_MotionTennis_GameEngine.pdf): node role, proposed successor timing budget on the prototype's reported 8.333 ms tennis step, interfaces, platform and deployment, 18 standalone node tests, stubs, traceability and role-owned open points.
+- The sub-team answers it relies on are recorded as proposed [ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md); review by the requirements engineer is pending.
+- The tracking sub-team's [M4 Camera Tracking PDF](DRS_M4_MotionTennis_CameraTracking.pdf) was added on 2026-12-01 and specifies its node against the accepted M3 baseline.
+
+No node test was executed, no timing was measured and no team acceptance of the M4 reports is recorded. The report work makes no implementation-stage transition and does not release S2.
+
 ## Active gate checklist
 
 **Checklist stage: S1.**
@@ -157,6 +167,7 @@ Repository task completion and stage acceptance are separate records. A later-st
 - **Result:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) and [successor interface/migration design](unity-authority-contract.md). Proposed message details and tests are review inputs, not implemented services or executed tests.
 - **Compatibility:** retain the byte-pinned v0.3 schema/profile, fixtures and existing store. The old Pi-authority flow is not a compatible implementation of the successor. A new version and both-end codec/size/semantics review are required before integration.
 - **Scope/gates:** documentation-only change in the two available repositories. Preserve existing uncommitted tests/capacity notes. No runtime stage exception, shared-stage advancement, Gate 2 approval or M3 acceptance is recorded. Automatic-avatar, score and complete-match ownership migration remain open.
+- **Follow-up, 2026-12-02:** the game engine sub-team answered the physics sub-team's integration questions; the answers are recorded as proposed [ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md) and used by the M4 Game Engine report. No review or acceptance is recorded; the ownership migration above stays open until that review.
 
 ## Updating the README dashboard
 

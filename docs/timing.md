@@ -1,6 +1,6 @@
 # Timing requirements and measurement methodology
 
-**Version scope:** the fine query/commit allocations below describe v0.3. The [Unity-authority successor](unity-authority-contract.md#transport-bytes-and-timing-migration) adds Unity simulation scheduling and a returned contact result to the Pi/controller path. Re-measure and review budgets for that path; the historical 30/40/50 ms objectives and render-independent service argument are not successor feasibility evidence. Source-local `t0`, `tr`, `t1` and qualified clock mapping remain applicable.
+**Version scope:** the fine query/commit allocations below describe v0.3. The [Unity-authority successor](unity-authority-contract.md#transport-bytes-and-timing-migration) adds Unity simulation scheduling and a returned contact result to the Pi/controller path. Re-measure and review budgets for that path; the historical 30/40/50 ms objectives and render-independent service argument are not successor feasibility evidence. Source-local `t0`, `tr`, `t1` and qualified clock mapping remain applicable. The [M4 Game Engine node report](m4-game-engine-node.md#timing-budget) proposes a successor allocation from the prototype's reported 8.333 ms tennis step: a 23.333 ms routine TX-01 path (21.833 ms to reply) and 55.150 ms for TX-02. These are unmeasured allocations pending team review; the 8.333 ms step deviates from the 5 ms step behind T-04.
 
 [Documentation home](../README.md) · [Network profile](networking.md) · [Controller](controller.md) · [Clock domains](coordinates-and-time.md) · [Test matrix](testing.md)
 

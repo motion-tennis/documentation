@@ -31,8 +31,8 @@ Motion Tennis is a multiplayer tennis demonstrator for up to four players. Its f
 | `documentation` | Central architecture, requirements, interfaces, measurement methods, development guidance and decisions |
 | `motion-tennis-controller` | Four wireless battery ESP32 handhelds; S3 reference proposed; MPU-6050 over I²C with Zephyr selected for the first prototype; captures samples and operates LED/haptic feedback |
 | `motion-tennis-camera-tracking` | Continuous webcam pose estimation on the Windows RTX 5080 laptop; active 2.5D body/joint input, later true 3D |
-| `motion-tennis-physics-engine` | Available Raspberry Pi 3 Model B; temporal fusion, ordered physics batches and sole ball-state calculations |
-| `motion-tennis-game-engine` | Windows committed-state service and Unity/C# game client/UI; implement both service and client in C# while keeping the service process separate from rendering |
+| `motion-tennis-physics-engine` | Available Raspberry Pi 3 Model B; temporal fusion, racket pose and serve recognition, feedback routing (ADR 0014); v0.3: ordered physics batches and sole ball-state calculations |
+| `motion-tennis-game-engine` | Unity/C# game engine on the Windows laptop: ball, contact and two team views (ADR 0014), match ownership proposed in ADR 0015; v0.3: separate C# committed-state service, kept as historical baseline |
 | `debug-units` | Offline trace checker implemented; runtime collection, viewer, simulator/replay and fault injection planned |
 
 Tracking and visualization may share one physical PC while remaining separate software components and repositories. Handheld controllers are ESP32 devices, not Raspberry Pis. Do not assume specific boards, sensors, motor drivers, pins, runtimes or rendering frameworks without repository evidence.

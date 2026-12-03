@@ -1,6 +1,6 @@
 # Requirements and acceptance contract
 
-**Revision scope:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md), selected on 2026-12-01, revises F-04, F-05, F-08/F-09 for ball state and F-17. Their current successor definitions and test mapping are in the [requirement changes](unity-authority-contract.md#requirement-changes). The tables below preserve the accepted v0.3 interpretation and its test evidence; Pi ball authority and presentation-only Unity must not be used as current successor requirements. Broader match-state migration remains explicitly open.
+**Revision scope:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md), selected on 2026-12-01, revises F-04, F-05, F-08/F-09 for ball state and F-17. Their current successor definitions and test mapping are in the [requirement changes](unity-authority-contract.md#requirement-changes). The tables below preserve the accepted v0.3 interpretation and its test evidence; Pi ball authority and presentation-only Unity must not be used as current successor requirements. Broader match-state migration remains open: proposed [ADR 0015](adr/0015-unity-match-ownership-and-exchange-rules.md) (2026-12-02, review pending) would move F-16 avatar movement, F-18 scoring and F-08 match ownership to Unity and affects cross-device clock claims under F-15, N-11 and N-13.
 
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Timing](timing.md) · [Testing](testing.md)
 
