@@ -191,6 +191,17 @@ def run_generated_checks(module, profile, codec):
     expect_rejection(results, "short_envelope_uuid", lambda: validate_envelope(good, profile))
     good.sender_session_id = b"s" * 16
     expect_rejection(results, "wrong_message_transport", lambda: validate_envelope(good, profile, "state_tcp"))
+    heartbeat = envelope(module)
+    heartbeat.heartbeat.heartbeat_seq = 1
+    heartbeat.heartbeat.state = module.NODE_READY
+    heartbeat.heartbeat.association_version = 1
+    heartbeat.heartbeat.temperature_valid = True
+    heartbeat.heartbeat.cpu_temperature_centi_c = -1250
+    heartbeat.heartbeat.wifi_valid = True
+    heartbeat.heartbeat.wifi_rssi_dbm = -67
+    validate_envelope(heartbeat, profile, "control_tcp")
+    codec.roundtrip("controller_heartbeat_negative_readings", heartbeat)
+    expect_rejection(results, "heartbeat_on_udp", lambda: validate_envelope(heartbeat, profile, "udp"))
     unknown = module.Envelope.FromString(good.SerializeToString() + b"\xb8\x3e\x01")
     expect_rejection(results, "unknown_wire_field", lambda: validate_envelope(unknown, profile))
     results.append(codec.reject_c("unknown_wire_field", unknown.SerializeToString()))

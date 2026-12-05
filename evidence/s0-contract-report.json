@@ -53,7 +53,7 @@
     "pending_bookkeeping_allowance_bytes_per_entry": 64
   },
   "environment": {
-    "compiler": "gcc (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)",
+    "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
     "dependencies": {
       "grpcio": "1.85.0",
       "grpcio-tools": "1.78.0",
@@ -65,7 +65,7 @@
     },
     "machine": "x86_64",
     "protoc": "libprotoc 31.1",
-    "python": "3.14.8",
+    "python": "3.10.12",
     "system": "Linux"
   },
   "generated_c_compile_flags": [
@@ -92,6 +92,7 @@
     "Envelope": 4376,
     "FeedbackResult": 288,
     "FrameStatus": 48,
+    "Heartbeat": 48,
     "Hello": 96,
     "HelloResult": 160,
     "Joint2D": 20,
@@ -183,6 +184,12 @@
       "margin_bytes": 1077,
       "transport": "udp",
       "transport_limit_bytes": 1200
+    },
+    "heartbeat": {
+      "encoded_bytes": 134,
+      "margin_bytes": 65402,
+      "transport": "control_tcp",
+      "transport_limit_bytes": 65536
     },
     "hello": {
       "encoded_bytes": 173,
@@ -446,6 +453,10 @@
       "rejected_by": "contract_field_validator"
     },
     {
+      "name": "heartbeat_on_udp",
+      "rejected_by": "contract_field_validator"
+    },
+    {
       "name": "unknown_wire_field",
       "rejected_by": "contract_field_validator"
     },
@@ -478,7 +489,7 @@
       "rejected_by": "bounded_nanopb_harness"
     }
   ],
-  "profile_sha256": "a3533462fdebfd4c7c2f87eaa3bd579d3056170e3dcfc6a6c68ed34474c1d969",
+  "profile_sha256": "6c2ed7c235c27ab8746bd4ec069220e3e10e1da343b0da927242d1de1ba01c8a",
   "roundtrips": [
     {
       "bytes": 225,
@@ -571,6 +582,12 @@
       "sha256": "6adbb79d6172492268fa88edb850f54ed75600901985b0666f087cb022f9c657"
     },
     {
+      "bytes": 134,
+      "name": "structural_maximum_heartbeat",
+      "python_c_equal": true,
+      "sha256": "450cf6b11b42a8eda62266537c16d177fab9f6f4c356af30c2ea094332b4a9a5"
+    },
+    {
       "bytes": 114,
       "name": "controller_regular_sample",
       "python_c_equal": true,
@@ -587,6 +604,12 @@
       "name": "maximum_legal_uint64",
       "python_c_equal": true,
       "sha256": "348716af3c943247e11eafcb594ac69aea519ebe5ce8249c7c5a3fc0f67a9aa4"
+    },
+    {
+      "bytes": 67,
+      "name": "controller_heartbeat_negative_readings",
+      "python_c_equal": true,
+      "sha256": "94fe40cb5a8a5435ccf166846db3dc8ac7a46132a9acbb3395da233f10bf18c2"
     },
     {
       "bytes": 385,
@@ -643,7 +666,7 @@
       "sha256": "5f87be5807793e58b12f5f0b3bca742e10765af5f92ba5fc6dc56ac4145996a4"
     }
   ],
-  "schema_sha256": "b6728e240316e957f5c5addb973f12f9a57fffbcdacc4331f3db5e06895f360b",
+  "schema_sha256": "0f2b4639694edf374b957cbc0c30d2a8b0efaa4fa1a571032b488adee0007e4d",
   "scope": "Generated-codec and contract-fixture proof; no runtime or hardware implementation",
   "semantic_checks": {
     "status": "passed",
@@ -657,12 +680,12 @@
     "scripts/contract/motion.options": "6858df01d49dbff9a628d7102807e7ef987963b03b46e0f42363317808e8f812",
     "scripts/contract/nanopb-source.lock.json": "1bcacfc61cf28862eae368a9e7449ff720a4ecc9eaf8ce1edc7a18caff390ab7",
     "scripts/contract/requirements.txt": "1960d8666dc6047ea4dfb6ebc66c4a617fea88f6f8ecda4b311c3351793c1d53",
-    "scripts/contract/wire_bounds.py": "82799d4a6c48ed87d02154e6fc5ed4c476454c3416e43942660d41f76ac4a434",
+    "scripts/contract/wire_bounds.py": "57b420e410b766533a59d1cef9f325a9599f08c3259b8fab27417264c788b418",
     "scripts/match_contract.py": "afa2b3073a8593cab557240f8629f452782371d1ead1f146b0396f99dedbe034",
-    "spec/motion.proto": "b6728e240316e957f5c5addb973f12f9a57fffbcdacc4331f3db5e06895f360b",
-    "spec/reference-profile.json": "a3533462fdebfd4c7c2f87eaa3bd579d3056170e3dcfc6a6c68ed34474c1d969",
+    "spec/motion.proto": "0f2b4639694edf374b957cbc0c30d2a8b0efaa4fa1a571032b488adee0007e4d",
+    "spec/reference-profile.json": "6c2ed7c235c27ab8746bd4ec069220e3e10e1da343b0da927242d1de1ba01c8a",
     "tests/contract/fixtures/legacy_motion_v02.proto": "775b26b5d1f1e00f9ccb68fc77612c80d78ae0fd18024b27d0e1a096bca5b850",
-    "tests/contract/test_generated.py": "0b842cc58e8ef9cdbf2b2f87dffab4ed416c21c3b8a00e8a84fe4a735bbd7e8f",
+    "tests/contract/test_generated.py": "1d6b1b80f33142e86af2e5967c4a35a3dadea6c2cb38d2265c8051f5a0a197c6",
     "tests/match/fixtures.py": "b76552c72fdcd07a01791a4b01a16c8d5b5c622b736df04dacb4f36248c0a6c2",
     "tests/match/test_match_contract.py": "f8687884766b5fa535c8bd0253a1762afeaaa2bb68e607a896741bf498538f7a"
   },

@@ -74,6 +74,8 @@ def maximum_scalar(field, profile):
         return int(profile["limits"]["maximum_wire_uint64"])
     if field.type == Field.TYPE_UINT32:
         return 2**32 - 1
+    if field.type == Field.TYPE_SINT32:
+        return -(2**31)  # zigzag maps the minimum to the longest five-byte varint
     if field.type == Field.TYPE_BOOL:
         return True
     if field.type in (Field.TYPE_FLOAT, Field.TYPE_DOUBLE):

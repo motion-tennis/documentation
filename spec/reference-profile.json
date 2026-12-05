@@ -145,7 +145,8 @@
       "association",
       "clock_exchange",
       "control_command",
-      "match_setup"
+      "match_setup",
+      "heartbeat"
     ],
     "state_stream_framing": "uint32_big_endian_length_then_one_envelope",
     "control_stream_framing": "uint32_big_endian_length_then_one_envelope"
