@@ -1,5 +1,7 @@
 # Motion Tennis documentation
 
+**Pi/Unity interface candidate, 2026-12-08:** [Protocol 0.4 and lifecycle](docs/pi-unity-v04.md), [all fields/enums and byte maxima](docs/pi-unity-v04-messages.md), [Protobuf schema](spec/pi_unity_v04.proto) and [framed examples](fixtures/pi-unity-v04/examples.json). The user confirmed Unity ownership of all gameplay, body-relative Pi racket input and separate toss/overhead events. This contract candidate has host codec/field evidence, not live Pi/Unity acceptance.
+
 **Current design revision, 2026-12-01:** [Unity ball authority and Pi racket input](docs/unity-authority-contract.md), selected in [ADR 0014](docs/adr/0014-unity-ball-authority-and-pi-racket-input.md), supersedes the Pi ball/contact authority and serve interpretation described by the v0.3 material below. Pi supplies both racket position and detected serve motion; Unity calculates the ball/contact result and decides whether to use the serve observation. The accepted v0.3 schema, fixtures and existing store remain historical implementation/evidence inputs, not an implementation of the successor. S1 remains active; successor wire/size and broader match migration reviews are pending.
 
 Motion Tennis is a multiplayer tennis demonstrator for up to four players. The main objective is to make distributed processing, latency, synchronization, data freshness, and measurable timing behavior visible. Sophisticated graphics are secondary.

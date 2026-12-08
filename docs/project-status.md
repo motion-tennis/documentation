@@ -4,6 +4,8 @@
 
 **Active stage: S1 — Isolated component slices.**
 
+**Interface refinement, 2026-12-08:** the user accepted Unity avatar/rule/score ownership, Pi body-relative racket pose and separate toss/overhead observations. [Pi/Unity 0.4](pi-unity-v04.md) supplies a separate schema/profile, complete field catalogue, framed examples and host codec/field checks. No target C#/Pi runtime, timing result, producer/consumer integration acceptance or stage advancement is recorded.
+
 **Design revision, 2026-12-01:** the user selected [Unity ball/contact authority with Pi-produced racket pose and recognized serve motion](adr/0014-unity-ball-authority-and-pi-racket-input.md). The [successor contract](unity-authority-contract.md) records requirement deltas and planned tests. Existing S0 acceptance and S1 v0.3 source/evidence remain historical; no successor schema, runtime compatibility, broader match migration or new stage acceptance is established.
 
 **Last evidence review: 2026-11-25.** The project user accepted the [S0 baseline](s0-baseline.md) on 2026-10-26, including the dedicated Pi/PC TCP state channel in ADR 0011. S1 has four of seven items complete. Local controller acquisition and safe outputs, shared trace evidence and human acceptance remain open. [Active gate checklist](#active-gate-checklist)

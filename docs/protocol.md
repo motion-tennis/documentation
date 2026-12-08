@@ -1,5 +1,7 @@
 # Motion protocol 0.3: full-match data and control contracts
 
+**New interface candidate, 2026-12-08:** [Pi/Unity 0.4](pi-unity-v04.md) now has its own [schema](../spec/pi_unity_v04.proto), [complete field catalogue](pi-unity-v04-messages.md), profile and encoded-size fixtures after the user's ownership/coordinate/serve refinements. This page remains the separate v0.3 contract; do not combine message types or hashes between them.
+
 **Version scope:** this page and `motion.proto` retain the accepted v0.3 wire contract and its old Pi-authority semantics. The user-selected [Unity-authority successor](unity-authority-contract.md) replaces the ball query/calculate/update path with Pi-produced racket/serve input and Unity-produced contact results. Its proposed message names are not v0.3 fields, and its encoded sizes are not established by the v0.3 results below. See [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md).
 
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Schema](../spec/motion.proto) · [Reference profile](../spec/reference-profile.json)
