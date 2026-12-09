@@ -1,6 +1,6 @@
 # Requirements and acceptance contract
 
-**Revision scope:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md), selected on 2026-12-01, revises F-04, F-05, F-08/F-09 for ball state and F-17. Their current successor definitions and test mapping are in the [requirement changes](unity-authority-contract.md#requirement-changes). The tables below preserve the accepted v0.3 interpretation and its test evidence; Pi ball authority and presentation-only Unity must not be used as current successor requirements. Broader match-state migration remains explicitly open.
+**Revision scope:** [ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md), selected on 2026-12-01 and refined by the user on 2026-12-08, revises F-04, F-05, F-08/F-09, F-16/F-18 ownership and F-17. Unity owns all gameplay; Pi supplies body-relative racket pose and separate toss/overhead observations. Current definitions/test mapping are in the [requirement changes](unity-authority-contract.md#requirement-changes), with the concrete [0.4 interface candidate](pi-unity-v04.md). The tables below preserve the v0.3 interpretation and its evidence, not successor Pi authority. Runtime migration and acceptance remain pending.
 
 [Documentation home](../README.md) · [Master plan](master-plan.md) · [Timing](timing.md) · [Testing](testing.md)
 

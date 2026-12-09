@@ -1,5 +1,7 @@
 # ADR 0014: Unity ball authority and Pi racket input
 
+**Refinement confirmed on 2026-12-08:** the user accepted the recommended choices: Unity also owns automatic avatar movement/rules/score; Pi supplies a body-relative racket pose in metres; Pi reports toss/lift and overhead motion as separate events. The [complete 0.4 candidate](../pi-unity-v04.md) supplies schema, profile, fields, sizes and fixtures for review. The original decision below is retained as history; its formerly open ownership/frame/phase choices are now resolved. Runtime compatibility and stage acceptance remain pending.
+
 [Decision index](README.md) · [Successor contract](../unity-authority-contract.md) · [Project status](../project-status.md)
 
 **Status:** the project user selected this responsibility change on 2026-12-01 and explicitly confirmed that the Pi supplies both racket position and detected serve motion. The responsibilities below are agreed design; the successor wire format, detailed parameters and runtime implementation remain unreviewed and unimplemented.

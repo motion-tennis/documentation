@@ -1,0 +1,151 @@
+{
+  "status": "passed_host_python_codec_checks_not_runtime_acceptance",
+  "schema_sha256": "bac3d664ccc2ee75218598775730097d48a3756b361335dcaee43f1581b8c62a",
+  "profile_sha256": "9e78877bcdd3c962f0be25421bed50d58ec0533512458df74da6ffe8d0c76e92",
+  "validator_sha256": "c8a86e91cd023fad0af6282b82c345488fd3ad71ff850d7c50c22d7cc8306311",
+  "requirements_sha256": "7f75a57459cac3c42db69f48074de8fefae0541f1cd9e509e599bf8e6feb5d0a",
+  "tools": {
+    "grpcio-tools": "1.78.0",
+    "protobuf": "6.33.6"
+  },
+  "maximum_method": "All bounded fields/collections populated, max legal uint widths, version fixed 0.4. Structural witnesses can be semantically invalid; valid examples are separate.",
+  "maximum_envelopes": {
+    "hello": {
+      "envelope_bytes": 171,
+      "framed_bytes": 175,
+      "sha256": "0b7b203182b63032da2d91e53d86f8d1e135f202ef26ee2d961da9eec9673778"
+    },
+    "hello_result": {
+      "envelope_bytes": 295,
+      "framed_bytes": 299,
+      "sha256": "82490a396aee3284a56f4cb1ba70e0ac1e8dd742d83978525e2d03c865c5031f"
+    },
+    "match_setup": {
+      "envelope_bytes": 387,
+      "framed_bytes": 391,
+      "sha256": "62967a2ea71bb632bf3c940d78cca4d1a62dde45e7db12cf4b7818798bfa4abb"
+    },
+    "command_result": {
+      "envelope_bytes": 242,
+      "framed_bytes": 246,
+      "sha256": "f8ebed472d65f2a2359e305d0e415b42206e2d394eb6af0d0468692b24349c5a"
+    },
+    "control_command": {
+      "envelope_bytes": 112,
+      "framed_bytes": 116,
+      "sha256": "2f69a0786359e3fac82784b8e6a2f4f17b966bfe04a34e017c8607439768de22"
+    },
+    "clock_request": {
+      "envelope_bytes": 107,
+      "framed_bytes": 111,
+      "sha256": "97faf2a2ff2490d9462e08d88eda633075117dbe2b3fcd2390f7700278965a4b"
+    },
+    "clock_response": {
+      "envelope_bytes": 125,
+      "framed_bytes": 129,
+      "sha256": "35b2729cf7cd6295d16205f4e2036b2fcbc8e1bf9f41203a52ccc86d01500bd1"
+    },
+    "clock_map": {
+      "envelope_bytes": 170,
+      "framed_bytes": 174,
+      "sha256": "07151ec0a635e3596fe146fee022862758079a9960638ce6abce61876c53b5f3"
+    },
+    "heartbeat": {
+      "envelope_bytes": 142,
+      "framed_bytes": 146,
+      "sha256": "76432b491d1f163d61baebd2e1589ede0cd7b11de54853402f06129761bfbdc7"
+    },
+    "device_status": {
+      "envelope_bytes": 576,
+      "framed_bytes": 580,
+      "sha256": "84d72d3acab4181e597e29ade61a7034121417fbe3a74555c321be9fb4263147"
+    },
+    "racket_batch": {
+      "envelope_bytes": 2017,
+      "framed_bytes": 2021,
+      "sha256": "be8d79262bc687962b6d465d92c485d1525153dc0af03ccc88afd5b18735bd4d"
+    },
+    "result_batch": {
+      "envelope_bytes": 1473,
+      "framed_bytes": 1477,
+      "sha256": "002f0da37be57a98422becd643535c14e348ba8c986d3bf6a925db99a71121e8"
+    },
+    "protocol_error": {
+      "envelope_bytes": 241,
+      "framed_bytes": 245,
+      "sha256": "a884a213af4cfd07ccf580cabbe612d7455cb36b5e0e9d8cbf85978b8fe6c4ee"
+    }
+  },
+  "checks": [
+    "valid_hello",
+    "valid_hello_result",
+    "valid_match_setup",
+    "valid_command_result",
+    "valid_control_command",
+    "valid_clock_request",
+    "valid_clock_response",
+    "valid_clock_map",
+    "valid_heartbeat",
+    "valid_device_status",
+    "valid_racket_batch",
+    "valid_result_batch",
+    "valid_protocol_error",
+    "fixture_input_result_correlation",
+    "reject_old_version",
+    "reject_wrong_channel",
+    "reject_wrong_role",
+    "reject_missing_session",
+    "reject_unknown_enum",
+    "reject_bad_hash",
+    "reject_long_reason",
+    "reject_embedded_nul",
+    "reject_uint64_overflow",
+    "reject_invalid_battery",
+    "reject_bad_quaternion",
+    "reject_nonfinite",
+    "reject_position_range",
+    "reject_pose_missing",
+    "reject_bad_slot",
+    "reject_duplicate_input",
+    "reject_nine_inputs",
+    "reject_gesture_without_id",
+    "reject_hit_without_contact",
+    "reject_no_contact_with_contact",
+    "reject_cue_too_long",
+    "reject_serve_without_gesture",
+    "reject_clock_reversed",
+    "reject_partial_roster_as_match",
+    "reject_missing_length",
+    "reject_oversized_length",
+    "reject_truncated_frame",
+    "reject_unknown_wire_field",
+    "reject_overlong_varint",
+    "valid_toss_with_pose",
+    "valid_ignored_serve_no_contact",
+    "ignored_gesture_preserves_input_correlation",
+    "valid_four_controllers_eight_inputs",
+    "reject_uncorrelated_batch",
+    "reject_uncorrelated_sample",
+    "reject_uncorrelated_controller",
+    "reject_uncorrelated_gesture",
+    "reject_uncorrelated_missing_result",
+    "maximum_roundtrip_hello",
+    "maximum_roundtrip_hello_result",
+    "maximum_roundtrip_match_setup",
+    "maximum_roundtrip_command_result",
+    "maximum_roundtrip_control_command",
+    "maximum_roundtrip_clock_request",
+    "maximum_roundtrip_clock_response",
+    "maximum_roundtrip_clock_map",
+    "maximum_roundtrip_heartbeat",
+    "maximum_roundtrip_device_status",
+    "maximum_roundtrip_racket_batch",
+    "maximum_roundtrip_result_batch",
+    "maximum_roundtrip_protocol_error"
+  ],
+  "check_count": 65,
+  "limitations": [
+    "No generated C#/Pi codec, C ABI/RAM, physics, runtime, device or hardware timing evidence.",
+    "Validator checks frame/field-local semantics, not a deployed lifecycle or clock estimator."
+  ]
+}

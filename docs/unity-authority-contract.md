@@ -1,5 +1,7 @@
 # Unity ball authority and Pi racket-input contract
 
+**Confirmed refinement, 2026-12-08:** the user accepted Unity ownership of avatar movement/rules/score, body-relative racket pose in metres, and separate toss/lift and overhead observations. The complete [0.4 protocol](pi-unity-v04.md), [all-message field catalogue](pi-unity-v04-messages.md), [schema](../spec/pi_unity_v04.proto) and [host size/check evidence](../evidence/pi-unity-v04-contract-report.json) now make the earlier field/transport proposals below concrete as a reviewable candidate. No runtime or team-stage acceptance is implied.
+
 [Documentation home](../README.md) · [Decision ADR 0014](adr/0014-unity-ball-authority-and-pi-racket-input.md) · [Historical v0.3 protocol](protocol.md) · [Project status](project-status.md)
 
 **Agreed responsibility change, 2026-12-01:** Unity determines ball position and ball-racket hits. The Pi supplies racket position and recognized serve motion together; Unity decides whether the serve observation is useful in the current game context. **Proposed:** the message names/fields and migration details below. **Implemented:** none of this successor path. The historical v0.3 schema, byte sizes and store remain unchanged and do not implement this model.
@@ -10,7 +12,7 @@
 | --- | --- |
 | ESP32 | Keep regular IMU acquisition, source transaction IDs, local timeout accounting and safe feedback output. |
 | Pi | Associate/fuse motion observations, calculate calibrated racket pose, detect serve motion, send both to Unity and route Unity's result to the correct controller. |
-| Unity | Own ball position/motion, apply valid racket input to collision detection, decide hits, interpret serve observations using game phase/server and return identified results. |
+| Unity | Own ball position/motion, avatars, rules, score and serve context; apply valid racket input to collision detection, decide hits and return identified results. |
 | Optional separate C# adapter | Transport, bound, route and observe messages without becoming a second ball/contact authority. A stored ball snapshot is a replica of Unity's decision. |
 | Debug tools | Join input, gesture, Unity tick/contact and controller feedback by IDs and source times; do not gate gameplay. |
 
@@ -44,13 +46,13 @@ IDs are retained for traceability with an explicit design revision. Earlier v0.3
 | F-04, revised | Each valid selected input reaches Unity with its source identity and receives a correlated result or an explicitly counted failure; a Pi ball-state query is no longer required. |
 | F-05, revised | Unity calculates ball motion and ball-racket hits. Pi does not independently decide them. |
 | F-06, F-07 | Account for every generated sample. Distinguish no contact, completed missed swing, hit and technical fault; actuate only eligible semantic feedback. |
-| F-08, revised for ball state | Unity owns authoritative ball state. A separate service can transport/store replicas without overwriting Unity's decision. Complete match-storage migration remains open. |
-| F-09, revised for ball state | Only one Unity simulation authority advances the ball and emits contact results. Two team views do not create two simulations. |
+| F-08, revised | Unity owns authoritative match simulation/state. A separate service can transport/store replicas without overwriting Unity's decision. |
+| F-09, revised | Only one Unity simulation authority advances the ball/avatars/rules/score and emits contact results. Two team views do not create two simulations. |
 | F-10, F-11, F-20 | Preserve controller/session/sample IDs, unique player binding, explicit faults, reconnect and restart handling. |
 | F-14, F-15 | Diagnostic IRQ markers do not become serve detections or extra transactions. Preserve Pi-reference clock mapping and visible uncertainty. |
 | F-17, revised | Pi recognizes serve motion and includes it with racket input. Unity alone accepts or disregards it using current game context. |
 
-F-16 avatar locomotion, F-18 scoring and complete-match writer/commit migration need coordinated review with the changed ball authority. Their existing Pi-specific implementation plans must not be combined with this design as if integration were resolved. Exact lift/toss/contact recognition stages are also open; this decision does not replace a detected human motion with an automatic UI serve.
+On 2026-12-08 the user also assigned F-16 avatar locomotion and F-18 scoring to Unity, chose body-relative racket data and selected separate toss/lift and overhead observations for F-17. Pi-specific implementations are historical inputs, not compatible successor implementations. Detector algorithms/thresholds still require validation; neither a recognized overhead observation nor a UI animation alone constitutes a ball-racket hit.
 
 ## Proposed Pi-to-Unity message: `racket_input`
 
@@ -67,7 +69,7 @@ One logical input keeps the originating regular-sample transaction. Batching may
 
 The Pi performs gesture recognition. Unity does not have to infer the serve motion again from raw IMU values. It still validates the observation before using it. Detailed gesture stages, detector thresholds and racket geometry are not invented here.
 
-The spatial contract must define whether the Pi supplies a body-local racket pose or a fully transformed world pose, where avatar-root placement is applied, which point represents the racket and its collision surface. Metres, handedness, quaternion convention, axes and calibration must be identical at both ends. Retain the existing calibrated 2.5D constraint; putting a racket in a Unity 3D scene does not create measured camera depth.
+The [0.4 coordinate/geometry contract](pi-unity-v04.md#racket-coordinate-and-geometry-contract) defines a calibrated body-relative string-bed centre, right-handed metre axes, normalized xyzw rotation and the Unity basis/avatar transform. Pi does not place the virtual avatar root. The camera estimate remains calibrated 2.5D; putting a racket in a Unity 3D scene does not create measured camera depth.
 
 ## Serve acceptance in Unity
 
@@ -93,7 +95,7 @@ The Pi routes a valid new result back to its originating controller. It does not
 
 This is a breaking semantic change. Propose a negotiated successor version `0.4` with explicit Pi-input and Unity-authority roles; reject mixed v0.3/successor operation. Do not put racket input in the old `state_update` field or call a Unity hit a Pi-generated committed decision. The old `motion.proto`, reference-profile bytes, accepted hashes and generated fixtures remain intact for reproduction.
 
-The successor schema and profile must define bounded collections, string sizes, envelopes, transport, ports, framing and queue policies together. Existing TCP framing and transport reservations are candidates for reuse, not a completed successor wire contract. Recalculate encoded maxima and resource budgets from the finalized schema with both producer/consumer codecs. In particular, the old 2,770-byte publication and 2,779-byte update maxima say nothing about the size of `racket_input` or `input_result`. No exact successor byte count is claimed by this design note.
+The [0.4 schema](../spec/pi_unity_v04.proto), [profile](../spec/pi-unity-v04-profile.json) and [message catalogue](pi-unity-v04-messages.md) now define bounded collections/strings, envelopes, TCP ports/framing and queue policies together. The catalogue reports encoded maxima from compiled Python codecs; target C#/Pi codec, memory and runtime evidence remain pending. The old 2,770-byte publication and 2,779-byte update maxima do not apply to the successor input/result batches.
 
 Keep `t0`, validated complete controller receipt `tr` and electrical onset `t1`. The measured input path now includes Pi fusion, delivery to Unity, Unity scheduling/collision handling, result delivery and feedback routing. A render-independent state-service response no longer proves timely hit calculation. Choose and measure the Unity physics step and continuous/swept collision policy with the actual fast-ball cases; rendering rate alone does not establish collision detection or latency. Reassess the existing 30/40/50 ms reference objectives against that path without inventing new measured limits.
 
@@ -117,7 +119,7 @@ Declare the pose/gesture and collision oracle, stimulus, actual hardware, clocks
 
 ## Handoff and remaining decisions
 
-The user has selected the responsibilities, including Pi production of both input parts. The next bounded interface task is to review both ends and produce the successor schema/profile, compatible C#/Pi fixtures and encoded-size evidence. Resolve racket coordinate/geometry conventions, recognition stages/rearming, contact-to-input attribution, Unity authority session/control setup, broader avatar/score/commit ownership, transport/queue/retention bounds and Unity scheduling before runtime integration.
+The user has selected the responsibilities and the three refinements above. The reviewable [0.4 interface](pi-unity-v04.md) supplies schema/profile, complete fields/enums, framed hexadecimal examples, structural byte maxima, source/session/gesture semantics and host negative checks. Next review both ends and implement compatible C#/Pi codecs against the fixtures. Detector tuning, actual clock bounds, collision behavior, queue/timing feasibility and hardware integration still need measured evidence; they are not missing human choices needed to describe the wire messages.
 
 The scope of this change is the central successor design, ADR, migration notices and the available game-repository guidance. Existing S1 source, accepted v0.3 bytes and evidence, report/PDF/presentation and uncommitted work remain untouched. The controller, tracking, Pi and debug checkouts are unavailable here; their changes and producer/consumer acceptance are not claimed. S1 remains the active incomplete stage; M3/Gate 2 and later runtime gates are not accepted by this note.
 
